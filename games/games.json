@@ -1,0 +1,37 @@
+[
+  {
+    "id": "dino",
+    "name": "Salto Cristal",
+    "description": "Seu robô-lagarto precisa saltar cristais cada vez mais rápido.",
+    "icon": "images/dino.png",
+    "path": "games/dino/index.html"
+  },
+  {
+    "id": "jogodavelha",
+    "name": "Jogo da Velha",
+    "description": "Enfrente uma IA que não erra.",
+    "icon": "images/jogodavelha.png",
+    "path": "games/jogodavelha/index.html"
+  },
+  {
+    "id": "memoria",
+    "name": "Jogo da Memória",
+    "description": "Encontre os oito pares.",
+    "icon": "images/memoria.png",
+    "path": "games/memoria/index.html"
+  },
+  {
+    "id": "forca",
+    "name": "Jogo da Forca",
+    "description": "Descubra a palavra antes do sexto erro.",
+    "icon": "images/forca.png",
+    "path": "games/forca/index.html"
+  },
+  {
+    "id": "pacman",
+    "name": "Circuito Neon",
+    "description": "Recolha a energia do circuito e escape dos vírus.",
+    "icon": "images/pacman.png",
+    "path": "games/pacman/index.html"
+  }
+]

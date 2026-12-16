@@ -1,35 +1,63 @@
-// Preencha com 'usuario/repositorio'. Vazio = detectado pelo endereço do GitHub Pages.
-const REPOSITORIO = '';
+// Persistência compartilhada entre o portal e os jogos
+const TS = {
+  load(id) {
+    const data = { best: 0, wins: 0, losses: 0, history: [], save: null };
+    try {
+      const raw = JSON.parse(localStorage.getItem('techstudio_' + id));
+      for (const key of ['best', 'wins', 'losses'])
+        if (Number.isFinite(raw?.[key])) data[key] = raw[key];
+      if (Array.isArray(raw?.history)) data.history = raw.history;
+      if (raw?.save) data.save = raw.save;
+    } catch { /* sem armazenamento ou dado inválido */ }
+    return data;
+  },
+  write(id, data) {
+    try { localStorage.setItem('techstudio_' + id, JSON.stringify(data)); } catch { /* indisponível */ }
+  },
+  progress(id, save) { this.write(id, { ...this.load(id), save }); },
+  finish(id, score, result) {
+    const d = this.load(id);
+    d.best = Math.max(d.best, score);
+    if (result === 'win') d.wins++;
+    if (result === 'loss') d.losses++;
+    d.history = [...d.history, { score, result, date: new Date().toISOString() }].slice(-20);
+    d.save = null;
+    this.write(id, d);
+    this.show(id);
+  },
+  show(id) {
+    const d = this.load(id);
+    const el = document.querySelector('.stats');
+    if (el) el.textContent = `Recorde: ${d.best} | Vitórias: ${d.wins} | Derrotas: ${d.losses} | Partidas: ${d.history.length}`;
+  }
+};
 
-function descobrirRepo() {
-  if (REPOSITORIO) return REPOSITORIO;
-  if (!location.hostname.endsWith('.github.io')) return '';
-  const dono = location.hostname.split('.')[0];
-  const pasta = location.pathname.split('/')[1];
-  return `${dono}/${pasta && !pasta.includes('.') ? pasta : location.hostname}`;
+async function renderHome(grid) {
+  try {
+    const res = await fetch('games/games.json');
+    if (!res.ok) throw new Error(res.status);
+    for (const game of await res.json()) {
+      const card = document.createElement('article');
+      card.className = 'card';
+      const img = Object.assign(document.createElement('img'), { src: game.icon, alt: '' });
+      const title = Object.assign(document.createElement('h3'), { textContent: game.name });
+      const text = Object.assign(document.createElement('p'), { textContent: game.description });
+      const link = Object.assign(document.createElement('a'), { href: game.path, textContent: 'Jogar', className: 'btn' });
+      card.append(img, title, text, link);
+      grid.append(card);
+    }
+  } catch {
+    grid.textContent = 'Não foi possível carregar os jogos. Abra o projeto por um servidor (veja o LEIAME).';
+  }
 }
 
-const repo = descobrirRepo();
-const issue = document.querySelector('#issue');
-if (repo) {
-  issue.href = `https://github.com/${repo}/issues/new`;
-  document.querySelector('#owner').href = `https://github.com/${repo.split('/')[0]}`;
-} else {
-  issue.onclick = (e) => { e.preventDefault(); alert('Configure REPOSITORIO no arquivo app.js para abrir Issues.'); };
+const grid = document.querySelector('#grid');
+if (grid) {
+  renderHome(grid);
+  // No GitHub Pages, o repositório é deduzido do próprio endereço
+  const { hostname, pathname } = location;
+  const repo = pathname.split('/')[1];
+  if (hostname.endsWith('.github.io'))
+    document.querySelector('.report').href =
+      `https://github.com/${hostname.split('.')[0]}/${repo || hostname}/issues/new`;
 }
-
-function criarCard(jogo) {
-  const card = document.createElement('article');
-  const img = Object.assign(new Image(), { src: jogo.imagem, alt: '', loading: 'lazy' });
-  const titulo = Object.assign(document.createElement('h3'), { textContent: jogo.nome });
-  const texto = Object.assign(document.createElement('p'), { textContent: jogo.descricao });
-  const link = Object.assign(document.createElement('a'), { className: 'btn', href: jogo.caminho, textContent: 'Jogar' });
-  card.append(img, titulo, texto, link);
-  return card;
-}
-
-// games.json é o manifesto: adicionar um item cria um novo card.
-fetch('games.json')
-  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then((jogos) => document.querySelector('#games').append(...jogos.map(criarCard)))
-  .catch(() => { document.querySelector('#status').textContent = 'Não foi possível carregar os jogos. Abra o projeto por um servidor local.'; });

@@ -1,30 +1,66 @@
-const $=s=>document.querySelector(s),cv=$('canvas'),c=cv.getContext('2d'),keys={};
-let paused=false;
-const hud=t=>$('#hud').textContent=t;
-const box=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};
-const dot=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
-const msg=t=>{box(0,cv.height/2-28,cv.width,56,'#000b');c.fillStyle='#fff';c.font='18px system-ui';c.textAlign='center';c.fillText(t,cv.width/2,cv.height/2+6)};
-function down(k){if(k==='p'){paused=!paused;return}keys[k]=true;press(k)}
-addEventListener('keydown',e=>{if(e.key===' '||e.key.startsWith('Arrow'))e.preventDefault();if(!e.repeat)down(e.key)});
-addEventListener('keyup',e=>keys[e.key]=false);
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
-document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();down(b.dataset.k)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>keys[b.dataset.k]=false});
-$('#pause').onclick=()=>paused=!paused;
-$('#reset').onclick=()=>{paused=false;reset()};
-// um único loop com passo fixo de 60 atualizações por segundo
-function run(){let last=performance.now(),acc=0;requestAnimationFrame(function frame(t){acc+=Math.min(t-last,100);last=t;for(;acc>=16.67;acc-=16.67)if(!paused)step();draw();if(paused)msg('Pausado');requestAnimationFrame(frame)})}
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+let state = 'ready', y, vy, rocks, speed, score, gap, last, endedAt = 0;
 
-let y,vy,obs,score,speed,state,wait;
-function reset(){y=0;vy=0;obs=[];score=0;speed=4;wait=40;state='ready'}
-function press(k){if(k!==' '&&k!=='ArrowUp')return;if(state==='over')reset();state='play';if(y===0)vy=11}
-cv.onpointerdown=()=>press(' ');
-function step(){if(state!=='play')return;
- y=Math.max(0,y+vy);vy=y?vy-.6:0;score+=.15;speed=4+score/150;
- if(--wait<0){obs.push({x:480,h:24+Math.random()*24});wait=55+Math.random()*50}
- for(const o of obs){o.x-=speed;if(o.x<72&&o.x+16>44&&y<o.h-4)state='over'}
- obs=obs.filter(o=>o.x>-20)}
-function draw(){box(0,0,480,240,'#02050e');box(0,200,480,2,'#19b8ff');
- const b=200-y;box(42,b-30,28,22,'#35e08a');box(58,b-44,22,18,'#35e08a');box(72,b-39,4,4,'#000');box(46,b-8,6,8,'#35e08a');box(62,b-8,6,8,'#35e08a');
- for(const o of obs){box(o.x,200-o.h,16,o.h,'#ff4d7a')}
- hud('Pontos: '+Math.floor(score));if(state==='ready')msg('Toque ou aperte espaço');if(state==='over')msg('Fim de jogo. Toque para reiniciar')}
-reset();run();
+function reset() { y = 0; vy = 0; rocks = []; speed = 300; score = 0; gap = 200; }
+
+function jump() {
+  if (state !== 'playing') {
+    if (performance.now() - endedAt < 500) return;
+    reset(); state = 'playing'; last = performance.now();
+    requestAnimationFrame(loop);
+  }
+  if (y === 0) vy = 620;
+}
+
+function update(dt) {
+  score += dt * 10;
+  speed = Math.min(700, 300 + score * 1.5);
+  vy -= 1800 * dt;
+  y = Math.max(0, y + vy * dt);
+  if (y === 0) vy = 0;
+  gap -= speed * dt;
+  if (gap <= 0) {
+    rocks.push({ x: 600, w: 16 + Math.random() * 20, h: 28 + Math.random() * 25 });
+    gap = speed * (0.9 + Math.random() * 0.8);
+  }
+  rocks.forEach(r => r.x -= speed * dt);
+  rocks = rocks.filter(r => r.x + r.w > 0);
+  if (rocks.some(r => r.x < 76 && r.x + r.w > 46 && y < r.h - 4)) {
+    state = 'over'; endedAt = performance.now();
+    TS.finish('dino', Math.floor(score), 'loss');
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, 600, 200);
+  ctx.fillStyle = '#29b6ff';
+  ctx.fillRect(0, 170, 600, 2);
+  ctx.beginPath(); ctx.ellipse(58, 150 - y, 14, 20, 0, 0, 7); ctx.fill();   // corpo
+  ctx.fillRect(58, 125 - y, 24, 12);                                          // visor
+  ctx.beginPath(); ctx.moveTo(48, 155 - y); ctx.lineTo(28, 140 - y); ctx.lineTo(48, 143 - y); ctx.fill(); // cauda
+  ctx.fillStyle = '#b98cff';
+  rocks.forEach(r => {
+    ctx.beginPath(); ctx.moveTo(r.x, 170); ctx.lineTo(r.x + r.w / 2, 170 - r.h); ctx.lineTo(r.x + r.w, 170); ctx.fill();
+  });
+  ctx.fillStyle = '#e6f4ff';
+  ctx.font = '18px sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText(Math.floor(score), 590, 24);
+  ctx.textAlign = 'center';
+  if (state !== 'playing') ctx.fillText(state === 'ready' ? 'Toque para começar' : 'Fim de jogo. Toque para repetir', 300, 70);
+}
+
+function loop(now) {
+  const dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
+  last = now;
+  update(dt);
+  draw();
+  if (state === 'playing') requestAnimationFrame(loop);
+}
+
+canvas.addEventListener('pointerdown', jump);
+addEventListener('keydown', e => {
+  if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); if (!e.repeat) jump(); }
+});
+reset(); draw(); TS.show('dino');

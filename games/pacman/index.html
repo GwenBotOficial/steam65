@@ -1,8 +1,19 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Caça Neon | Tech Studio</title><link rel="stylesheet" href="style.css"></head>
-<body><main><nav><a class="btn" href="../../index.html">← Início</a><h1>Caça Neon</h1></nav>
-<p id="hud" aria-live="polite"></p>
-<canvas width="480" height="352"></canvas><div class="bar"><button data-k="ArrowLeft">◀</button><button data-k="ArrowUp">▲</button><button data-k="ArrowDown">▼</button><button data-k="ArrowRight">▶</button></div><div class="bar"><button id="pause">Pausar</button><button id="reset">Reiniciar</button></div>
-<p><small>Colete a energia do labirinto e fuja dos vigias. Teclado: setas, espaço e P para pausar.</small></p></main>
-<script src="game.js"></script></body></html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circuito Neon | Tech Studio</title>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="logo" href="../../index.html">Tech Studio</a><nav><a class="btn" href="../../index.html">Voltar</a></nav></header>
+<main class="game"><h1>Circuito Neon</h1><p class="stats"></p>
+<p id="msg" aria-live="polite"></p><canvas width="380" height="260" aria-label="Labirinto"></canvas>
+<div id="pad"><button data-d="0,-1" aria-label="Cima">▲</button><button data-d="-1,0" aria-label="Esquerda">◀</button><button data-d="0,1" aria-label="Baixo">▼</button><button data-d="1,0" aria-label="Direita">▶</button></div><button id="new">Nova partida</button>
+</main>
+<script src="../../app.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

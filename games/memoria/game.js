@@ -1,14 +1,59 @@
-const $=s=>document.querySelector(s);
-let open,found,tries,time,timer,lock;
-const hud=()=>$('#hud').textContent=(found===8?'Você venceu! ':'')+`Tentativas: ${tries} | Tempo: ${time}s`;
-function reset(){clearInterval(timer);timer=null;open=[];found=tries=time=0;lock=null;clearTimeout(lock);
- const d=[...'🚀🤖👾💎⚡🔮🛰🎧'];const deck=[...d,...d];
- for(let i=15;i;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}
- $('#board').replaceChildren(...deck.map(s=>{const b=document.createElement('button');b.className='card';b.ariaLabel='Carta';b.dataset.s=s;b.onclick=()=>flip(b);return b}));hud()}
-function flip(b){if(open.length===2||b.classList.contains('up'))return;
- timer??=setInterval(()=>{time++;hud()},1000);b.classList.add('up');b.textContent=b.dataset.s;open.push(b);if(open.length<2)return;
- tries++;const [x,y]=open;
- if(x.dataset.s===y.dataset.s){open=[];if(++found===8)clearInterval(timer)}
- else lock=setTimeout(()=>{for(const e of open){e.classList.remove('up');e.textContent=''}open=[]},800);
- hud()}
-$('#reset').onclick=()=>{clearTimeout(lock);reset()};reset();
+const ICONS = ['🚀','🛸','🤖','💾','🎧','🔋','💡','🛰️'];
+const board = document.querySelector('#board');
+const msg = document.querySelector('#msg');
+let game, open, locked, timer;
+
+function shuffle(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+function render() {
+  [...board.children].forEach((card, i) => {
+    const up = open.includes(i) || game.found.includes(i);
+    card.textContent = up ? game.cards[i] : '?';
+    card.setAttribute('aria-label', up ? game.cards[i] : `Carta ${i + 1} virada`);
+  });
+  msg.textContent = game.found.length === 16 ? `Você venceu em ${game.tries} tentativas!` : `Tentativas: ${game.tries}`;
+}
+
+function pick(i) {
+  if (locked || open.includes(i) || game.found.includes(i)) return;
+  open.push(i);
+  if (open.length === 2) {
+    game.tries++;
+    const [a, b] = open;
+    if (game.cards[a] === game.cards[b]) {
+      game.found.push(a, b);
+      open = [];
+      if (game.found.length === 16) TS.finish('memoria', Math.max(10, 200 - game.tries * 5), 'win');
+      else TS.progress('memoria', game);
+    } else {
+      locked = true;
+      TS.progress('memoria', game);
+      timer = setTimeout(() => { open = []; locked = false; render(); }, 800);
+    }
+  }
+  render();
+}
+
+function start(saved) {
+  clearTimeout(timer);
+  const valid = saved && Array.isArray(saved.cards) && saved.cards.length === 16 && Array.isArray(saved.found) && Number.isInteger(saved.tries);
+  game = valid ? saved : { cards: shuffle([...ICONS, ...ICONS]), found: [], tries: 0 };
+  open = [];
+  locked = false;
+  board.replaceChildren(...game.cards.map((_, i) => {
+    const b = document.createElement('button');
+    b.onclick = () => pick(i);
+    return b;
+  }));
+  render();
+}
+
+document.querySelector('#new').onclick = () => { TS.progress('memoria', null); start(); };
+start(TS.load('memoria').save);
+TS.show('memoria');
