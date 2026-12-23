@@ -1,1 +1,0 @@
-canvas{width:100%;touch-action:none}#pad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:8px}#pad button{height:52px}#pad button:first-child{grid-column:2}

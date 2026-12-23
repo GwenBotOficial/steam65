@@ -1,1 +1,1 @@
-svg{stroke:var(--neon);stroke-width:4;fill:none}#word{font-size:clamp(1.3rem,6vw,2rem);letter-spacing:.25em}#keys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:16px}#keys button{width:40px;padding:8px 0}button:disabled{opacity:.3}
+#word{font-size:2rem;letter-spacing:.3em;overflow-wrap:anywhere}#keys button{width:40px;margin:3px;padding:8px 0}#keys button:disabled{opacity:.3}canvas{max-width:220px}

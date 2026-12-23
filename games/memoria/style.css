@@ -1,1 +1,1 @@
-#board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:400px;margin:0 auto 16px}#board button{aspect-ratio:1;font-size:2rem;padding:0}
+.board{grid-template-columns:repeat(4,1fr)}.board button.up{animation:flip .3s;background:#12448a}@keyframes flip{from{transform:rotateY(90deg)}}

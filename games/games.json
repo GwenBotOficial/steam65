@@ -1,37 +1,37 @@
 [
   {
     "id": "dino",
-    "name": "Salto Cristal",
-    "description": "Seu robô-lagarto precisa saltar cristais cada vez mais rápido.",
-    "icon": "images/dino.png",
+    "name": "Dino Run",
+    "description": "Pule os obstáculos enquanto a velocidade aumenta.",
+    "image": "images/dino.png",
     "path": "games/dino/index.html"
   },
   {
     "id": "jogodavelha",
     "name": "Jogo da Velha",
-    "description": "Enfrente uma IA que não erra.",
-    "icon": "images/jogodavelha.png",
+    "description": "Encare uma IA que calcula todas as jogadas.",
+    "image": "images/jogodavelha.png",
     "path": "games/jogodavelha/index.html"
   },
   {
     "id": "memoria",
     "name": "Jogo da Memória",
-    "description": "Encontre os oito pares.",
-    "icon": "images/memoria.png",
+    "description": "Encontre os oito pares com poucos movimentos.",
+    "image": "images/memoria.png",
     "path": "games/memoria/index.html"
   },
   {
     "id": "forca",
     "name": "Jogo da Forca",
-    "description": "Descubra a palavra antes do sexto erro.",
-    "icon": "images/forca.png",
+    "description": "Descubra a palavra antes de seis erros.",
+    "image": "images/forca.png",
     "path": "games/forca/index.html"
   },
   {
     "id": "pacman",
-    "name": "Circuito Neon",
-    "description": "Recolha a energia do circuito e escape dos vírus.",
-    "icon": "images/pacman.png",
+    "name": "Pac-Man",
+    "description": "Limpe o labirinto e fuja dos fantasmas.",
+    "image": "images/pacman.png",
     "path": "games/pacman/index.html"
   }
 ]
