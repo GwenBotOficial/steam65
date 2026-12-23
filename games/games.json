@@ -2,36 +2,46 @@
   {
     "id": "dino",
     "name": "Dino Run",
-    "description": "Pule os obstáculos enquanto a velocidade aumenta.",
+    "description": "Corra sem parar, pule os cactos e veja até onde a velocidade deixa você chegar.",
     "image": "images/dino.png",
-    "path": "games/dino/index.html"
+    "path": "games/dino/index.html",
+    "category": "Ação",
+    "recordLabel": "pts"
   },
   {
     "id": "jogodavelha",
     "name": "Jogo da Velha",
-    "description": "Encare uma IA que calcula todas as jogadas.",
+    "description": "Enfrente uma IA que calcula todas as jogadas possíveis. Dá para empatar?",
     "image": "images/jogodavelha.png",
-    "path": "games/jogodavelha/index.html"
+    "path": "games/jogodavelha/index.html",
+    "category": "Estratégia",
+    "recordLabel": "pts"
   },
   {
     "id": "memoria",
     "name": "Jogo da Memória",
-    "description": "Encontre os oito pares com poucos movimentos.",
+    "description": "Encontre os oito pares no menor número de movimentos.",
     "image": "images/memoria.png",
-    "path": "games/memoria/index.html"
+    "path": "games/memoria/index.html",
+    "category": "Memória",
+    "recordLabel": "mov."
   },
   {
     "id": "forca",
     "name": "Jogo da Forca",
-    "description": "Descubra a palavra antes de seis erros.",
+    "description": "Descubra a palavra secreta antes de acabarem as seis tentativas.",
     "image": "images/forca.png",
-    "path": "games/forca/index.html"
+    "path": "games/forca/index.html",
+    "category": "Palavras",
+    "recordLabel": "pts"
   },
   {
     "id": "pacman",
     "name": "Pac-Man",
-    "description": "Limpe o labirinto e fuja dos fantasmas.",
+    "description": "Limpe o labirinto, pegue as pílulas de poder e fuja dos fantasmas.",
     "image": "images/pacman.png",
-    "path": "games/pacman/index.html"
+    "path": "games/pacman/index.html",
+    "category": "Arcade",
+    "recordLabel": "pts"
   }
 ]

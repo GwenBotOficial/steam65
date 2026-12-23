@@ -1,0 +1,2 @@
+.pacman-stage { width: min(100%, 456px); }
+.dpad button { user-select: none; -webkit-user-select: none; }

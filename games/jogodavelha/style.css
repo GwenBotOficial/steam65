@@ -1,1 +1,32 @@
-.board{grid-template-columns:repeat(3,1fr)}
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: min(100%, 360px);
+  margin: 0 auto;
+}
+.cell {
+  aspect-ratio: 1;
+  padding: 0;
+  font-size: clamp(2.4rem, 14vw, 4rem);
+  font-weight: 700;
+  border-radius: 14px;
+  background: rgba(10, 22, 48, 0.85);
+}
+.cell:disabled { opacity: 1; cursor: default; }
+.cell[data-mark='X'] { color: var(--neon); text-shadow: 0 0 14px var(--neon); }
+.cell[data-mark='O'] { color: #ff4d8d; text-shadow: 0 0 14px #ff4d8d; }
+.cell.win { border-color: var(--gold); box-shadow: 0 0 22px rgba(255, 216, 77, 0.55); animation: pop 0.4s ease-out; }
+.cell.new { animation: pop 0.2s ease-out; }
+@keyframes pop { from { transform: scale(0.7); } to { transform: scale(1); } }
+
+.select-label { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.9rem; }
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.status.small { font-size: 0.85rem; margin-top: 14px; }

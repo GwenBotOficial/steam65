@@ -1,13 +1,184 @@
-const main=TS.ui('Jogo da Forca');main.innerHTML='<p id="info"></p><canvas width="220" height="220"></canvas><p id="word"></p><div id="keys"></div><button id="again">Nova rodada</button>';
-const $=s=>main.querySelector(s),c=$('canvas').getContext('2d');let word,hits,errors,over,counted,category;
-const keys=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>guess(l);$('#keys').append(b);return b});
-const line=(a,b,x,y)=>{c.moveTo(a,b);c.lineTo(x,y)};
-const parts=[()=>{c.moveTo(165,70);c.arc(145,70,20,0,7)},()=>line(145,90,145,145),()=>line(145,105,120,130),()=>line(145,105,170,130),()=>line(145,145,125,185),()=>line(145,145,165,185)];
-function render(won){c.clearRect(0,0,220,220);c.strokeStyle='#1fb6ff';c.lineWidth=4;c.beginPath();line(20,210,100,210);line(50,210,50,20);line(50,20,145,20);line(145,20,145,50);parts.slice(0,errors).forEach(p=>p());c.stroke();
-$('#word').textContent=[...word].map(x=>hits.has(x)||over?x:'_').join('');$('#info').textContent=over?(won?'Você venceu!':'Você perdeu'):`${category} | Tentativas: ${6-errors}`}
-function guess(l){const b=keys[l.charCodeAt()-65];if(over||b.disabled)return;b.disabled=true;if(!counted){counted=true;TS.start('forca')}
-if(word.includes(l)){hits.add(l);TS.play('ok')}else{errors++;TS.play('bad')}
-const won=[...word].every(x=>hits.has(x));over=won||errors===6;
-if(over){TS.play(won?'win':'lose');if(won)TS.record('forca',(TS.stats('forca').best||0)+1)}render(won)}
-function reset(){const names=Object.keys(PALAVRAS);category=names[Math.random()*names.length|0];const list=PALAVRAS[category];word=list[Math.random()*list.length|0];hits=new Set();errors=0;over=counted=false;keys.forEach(b=>b.disabled=false);render()}
-$('#again').onclick=reset;addEventListener('keydown',e=>{if(!e.ctrlKey&&!e.metaKey&&/^[a-z]$/i.test(e.key))guess(e.key.toUpperCase())});reset();
+/* Jogo da Forca - descubra a palavra antes de acabarem as 6 tentativas. */
+(() => {
+  'use strict';
+
+  const GAME_ID = 'forca';
+  const MAX_ERRORS = 6;
+  const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+  const canvas = document.querySelector('#gallows');
+  const ctx = canvas.getContext('2d');
+  const wordEl = document.querySelector('#word');
+  const categoryEl = document.querySelector('#category');
+  const keyboardEl = document.querySelector('#keyboard');
+  const scoreEl = document.querySelector('#score');
+  const bestEl = document.querySelector('#best');
+  const livesEl = document.querySelector('#lives');
+  const playsEl = document.querySelector('#plays');
+  const overlay = document.querySelector('#overlay');
+  const overlayTitle = document.querySelector('#overlay-title');
+  const overlayText = document.querySelector('#overlay-text');
+  const overlayButton = document.querySelector('#overlay-button');
+
+  let word = '';
+  let lastWord = '';
+  let guessed = new Set();
+  let errors = 0;
+  let over = false;
+  let score = 0; // pontos acumulados nas vitórias seguidas; uma derrota zera
+
+  const keys = [...LETTERS].map((letter) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = letter;
+    button.setAttribute('aria-label', `Letra ${letter}`);
+    button.addEventListener('click', () => guess(letter));
+    keyboardEl.append(button);
+    return button;
+  });
+
+  const pickRandom = (list) => list[Math.floor(Math.random() * list.length)];
+
+  /* ---------- Desenho ---------- */
+
+  // Cada item desenha uma parte do boneco; o nº de erros define quantas aparecem.
+  const BODY_PARTS = [
+    () => ctx.arc(170, 78, 18, 0, Math.PI * 2),
+    () => line(170, 96, 170, 150),
+    () => line(170, 108, 145, 134),
+    () => line(170, 108, 195, 134),
+    () => line(170, 150, 148, 192),
+    () => line(170, 150, 192, 192),
+  ];
+
+  function line(x1, y1, x2, y2) {
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+  }
+
+  function drawGallows() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#1fb6ff';
+    ctx.shadowColor = '#1fb6ff';
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    line(30, 220, 120, 220); // base
+    line(60, 220, 60, 30); // poste
+    line(60, 30, 170, 30); // trave
+    line(170, 30, 170, 60); // corda
+    ctx.stroke();
+
+    ctx.strokeStyle = errors >= MAX_ERRORS ? '#ff4d5e' : '#e6f4ff';
+    ctx.shadowColor = ctx.strokeStyle;
+    ctx.beginPath();
+    BODY_PARTS.slice(0, errors).forEach((draw) => draw());
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+
+  /* ---------- Interface ---------- */
+
+  function renderWord() {
+    // Mostra as letras acertadas; ao perder, revela a palavra inteira.
+    wordEl.textContent = [...word].map((letter) => (guessed.has(letter) || (over && errors >= MAX_ERRORS) ? letter : '_')).join(' ');
+  }
+
+  function renderStats() {
+    const stats = TS.getStats(GAME_ID);
+    scoreEl.textContent = score;
+    bestEl.textContent = stats.best === null ? '-' : stats.best;
+    playsEl.textContent = stats.plays;
+    livesEl.textContent = MAX_ERRORS - errors;
+  }
+
+  /* ---------- Fluxo ---------- */
+
+  function newRound() {
+    const categories = Object.keys(PALAVRAS);
+    const category = pickRandom(categories);
+    const options = PALAVRAS[category].filter((candidate) => candidate !== lastWord);
+    word = pickRandom(options.length ? options : PALAVRAS[category]);
+    lastWord = word;
+
+    guessed = new Set();
+    errors = 0;
+    over = false;
+    overlay.hidden = true;
+    categoryEl.textContent = `Categoria: ${category} (${word.length} letras)`;
+    keys.forEach((button) => {
+      button.disabled = false;
+      button.className = '';
+    });
+    drawGallows();
+    renderWord();
+    renderStats();
+  }
+
+  function guess(letter) {
+    const button = keys[LETTERS.indexOf(letter)];
+    if (over || !button || button.disabled) return;
+
+    guessed.add(letter);
+    button.disabled = true;
+
+    if (word.includes(letter)) {
+      button.classList.add('hit');
+      TS.play('correct');
+    } else {
+      button.classList.add('miss');
+      errors++;
+      TS.play('wrong');
+    }
+
+    const won = [...word].every((char) => guessed.has(char));
+    if (won || errors >= MAX_ERRORS) {
+      endRound(won);
+    } else {
+      drawGallows();
+      renderWord();
+      renderStats();
+    }
+  }
+
+  function endRound(won) {
+    over = true;
+    keys.forEach((button) => { button.disabled = true; });
+    drawGallows();
+    renderWord();
+
+    let message;
+    if (won) {
+      score += 10 + word.length + (MAX_ERRORS - errors) * 5;
+      message = `A palavra era ${word}.`;
+      TS.play('win');
+    } else {
+      message = `A palavra era ${word}. Sua sequência foi zerada.`;
+      TS.play('lose');
+    }
+
+    const result = TS.finishMatch(GAME_ID, score);
+    if (result.isRecord) message += ' Novo recorde!';
+    overlayTitle.textContent = won ? 'Você venceu!' : 'Você perdeu';
+    overlayText.textContent = message;
+    overlayText.className = result.isRecord ? 'record-note' : '';
+    if (!won) score = 0;
+    renderStats();
+    overlay.hidden = false;
+    overlayButton.focus({ preventScroll: true });
+  }
+
+  /* ---------- Eventos ---------- */
+
+  window.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || !/^[a-z]$/i.test(event.key)) return;
+    guess(event.key.toUpperCase());
+  });
+
+  overlayButton.addEventListener('click', () => { TS.play('click'); newRound(); });
+  document.querySelector('#restart').addEventListener('click', () => { TS.play('click'); newRound(); });
+
+  TS.mountSoundControls(document.querySelector('#sound-controls'));
+  newRound();
+})();

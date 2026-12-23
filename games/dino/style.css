@@ -1,1 +1,2 @@
-#info{min-height:1.5em}
+/* O estilo principal vem de ../../style.css. Aqui só o que é específico do Dino Run. */
+.stage canvas { cursor: pointer; }
