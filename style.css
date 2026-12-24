@@ -1,24 +1,24 @@
 /* ==========================================================================
-   Tech Studio - estilo compartilhado (home + páginas dos jogos)
+   Steam 65 - estilo compartilhado (home + páginas dos jogos)
    Seções: 1 Tokens · 2 Base · 3 Botões · 4 Barra superior · 5 Home
            6 Jogos (layout, HUD, overlay) · 7 Acessibilidade
    ========================================================================== */
 
 /* 1. Tokens */
 :root {
-  --bg: #030712;
-  --bg-soft: #081326;
-  --panel: rgba(10, 22, 48, 0.72);
-  --line: rgba(31, 182, 255, 0.28);
-  --neon: #1fb6ff;
-  --neon-soft: rgba(31, 182, 255, 0.35);
+  --bg: #0d0620;
+  --bg-soft: #170b33;
+  --panel: rgba(38, 18, 72, 0.75);
+  --line: rgba(255, 79, 163, 0.28);
+  --neon: #ff4fa3;
+  --neon-soft: rgba(255, 79, 163, 0.35);
   --text: #e6f4ff;
   --muted: #8fa9c9;
   --danger: #ff4d5e;
   --success: #25d366;
   --gold: #ffd84d;
   --radius: 14px;
-  --font: 'Chakra Petch', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font: 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
 }
 
 /* 2. Base */
@@ -31,7 +31,7 @@ body {
   color: var(--text);
   font: 16px/1.5 var(--font);
   background:
-    radial-gradient(ellipse at 50% -10%, #0f2a5e 0%, transparent 60%),
+    radial-gradient(ellipse at 50% -10%, #4b1d8f 0%, transparent 60%),
     linear-gradient(var(--bg-soft), var(--bg) 70%) fixed;
   overflow-x: hidden;
 }
@@ -62,8 +62,8 @@ img, canvas { max-width: 100%; }
 button:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .btn-primary {
-  background: linear-gradient(180deg, #1fb6ff, #0a7fd1);
-  border-color: #6fd3ff;
+  background: linear-gradient(180deg, #ff4fa3, #e0338a);
+  border-color: #8ff3ff;
   color: #021226;
   font-weight: 700;
 }
@@ -120,7 +120,7 @@ input[type='range'] { width: 90px; accent-color: var(--neon); }
   overflow: hidden;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: radial-gradient(circle, var(--neon) 2.5px, transparent 3px) 0 50% / 28px 100% repeat-x #050d1f;
+  background: radial-gradient(circle, var(--neon) 2.5px, transparent 3px) 0 50% / 28px 100% repeat-x #120829;
   border-radius: 13px;
 }
 .chomp-strip::before {
@@ -141,7 +141,7 @@ input[type='range'] { width: 90px; accent-color: var(--neon); }
   content: '';
   position: absolute;
   inset: 0;
-  background: #050d1f;
+  background: #120829;
   animation: chomp-eat 7s linear infinite;
 }
 @keyframes chomp-run { to { left: 100%; } }
@@ -166,7 +166,7 @@ input[type='range'] { width: 90px; accent-color: var(--neon); }
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 .card:hover, .card:focus-within { transform: translateY(-4px); border-color: var(--neon); box-shadow: 0 0 26px var(--neon-soft); }
-.card-media { display: block; aspect-ratio: 16 / 10; background: #050d1f; overflow: hidden; }
+.card-media { display: block; aspect-ratio: 16 / 10; background: #120829; overflow: hidden; }
 .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s; }
 .card:hover .card-media img { transform: scale(1.05); }
 .card-body { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; flex: 1; }
@@ -225,8 +225,8 @@ input[type='range'] { width: 90px; accent-color: var(--neon); }
   height: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #050d1f;
-  box-shadow: 0 0 24px rgba(31, 182, 255, 0.12);
+  background: #120829;
+  box-shadow: 0 0 24px rgba(255, 79, 163, 0.12);
   touch-action: none;
 }
 
@@ -258,10 +258,14 @@ input[type='range'] { width: 90px; accent-color: var(--neon); }
 .dpad [data-dir='left'] { grid-column: 1; grid-row: 2; }
 .dpad [data-dir='down'] { grid-column: 2; grid-row: 2; }
 .dpad [data-dir='right'] { grid-column: 3; grid-row: 2; }
-@media (hover: hover) and (pointer: fine) { .dpad { display: none; } }
 
 /* 7. Acessibilidade */
 :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
+
+h1, h2, .brand { font-family: 'Bangers', cursive; letter-spacing: .03em; }
+.hero h1 { text-shadow: 3px 3px 0 #ff4fa3, -3px -2px 0 #25c9e8; }
+.card-media { display: grid; place-items: center; font-size: 5rem; text-decoration: none; }
+.actions button { min-width: 130px; min-height: 52px; touch-action: none; user-select: none; }

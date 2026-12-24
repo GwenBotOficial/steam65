@@ -1,5 +1,5 @@
 /*
- * Tech Studio - módulo compartilhado (carregado pela home e por todos os jogos).
+ * Steam 65 - módulo compartilhado (carregado pela home e por todos os jogos).
  *
  * Expõe o objeto global TS com:
  *   TS.getStats(id)                      -> { best, plays }
@@ -178,6 +178,14 @@ const TS = (() => {
       if (!note.par) time += note.d;
     }
   }
+
+  // Música de fundo: arpejo curto, começa após o primeiro toque ou tecla.
+  const MELODY = [220, 262, 330, 392, 330, 262, 196, 247];
+  let beat = 0;
+  setInterval(() => {
+    if (document.hidden || !audioCtx || !settings.soundEnabled || !settings.volume) return;
+    playTone(audioCtx, audioCtx.currentTime, { f: MELODY[beat++ % MELODY.length], d: 0.3, t: 'triangle', v: 0.08 });
+  }, 360);
 
   function setSoundEnabled(enabled) {
     settings = saveSettings({ soundEnabled: enabled });

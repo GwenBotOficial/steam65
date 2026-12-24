@@ -69,6 +69,7 @@
     runClock = 0;
     flash = 0;
     fastFall = false;
+    dino.h = 48;
     clouds = Array.from({ length: 4 }, (_, i) => ({ x: i * 220 + Math.random() * 120, y: 30 + Math.random() * 90, w: 50 + Math.random() * 40 }));
     scoreEl.textContent = '0';
   }
@@ -130,6 +131,7 @@
       w: count * cactusWidth + (count - 1) * 4,
       h: 36 + Math.floor(Math.random() * 28),
       count,
+      fly: speed > 400 && Math.random() < 0.3,
     });
     // Intervalo em segundos: encurta com a velocidade, mas sempre deixa espaço para pular.
     spawnTimer = 0.85 + Math.random() * 0.9 - Math.min(0.2, (speed - START_SPEED) / 3000);
@@ -158,6 +160,7 @@
       }
     }
 
+    dino.h = fastFall && dino.y === 0 ? 28 : 48;
     spawnTimer -= dt;
     if (spawnTimer <= 0) spawnObstacle();
     obstacles.forEach((obstacle) => { obstacle.x -= speed * dt; });
@@ -178,6 +181,7 @@
     // Caixa do dino um pouco menor que o desenho, para colisões mais justas.
     const box = { x: dino.x + 8, y: GROUND_Y - dino.y - dino.h + 4, w: dino.w - 16, h: dino.h - 8 };
     return obstacles.some((obstacle) => {
+      if (obstacle.fly) return box.x < obstacle.x + 40 && box.x + box.w > obstacle.x && box.y < GROUND_Y - 32 && box.y + box.h > GROUND_Y - 60;
       const top = GROUND_Y - obstacle.h;
       return box.x < obstacle.x + obstacle.w - 3 &&
         box.x + box.w > obstacle.x + 3 &&
@@ -202,7 +206,11 @@
   function drawDino() {
     const u = 4; // unidade do "pixel" do dino
     const left = dino.x;
-    const top = GROUND_Y - dino.y - dino.h;
+    const top = GROUND_Y - dino.y - 48;
+    ctx.save();
+    ctx.translate(0, GROUND_Y - dino.y);
+    ctx.scale(1, dino.h / 48);
+    ctx.translate(0, dino.y - GROUND_Y);
     const rect = (x, y, w, h) => ctx.fillRect(left + x * u, top + y * u, w * u, h * u);
 
     ctx.fillStyle = '#1fb6ff';
@@ -220,12 +228,19 @@
     ctx.shadowBlur = 0;
     ctx.fillStyle = '#030712';
     rect(8, 1, 1, 1); // olho
+    ctx.restore();
   }
 
   function drawObstacle(obstacle) {
     ctx.fillStyle = '#ff4d8d';
     ctx.shadowColor = '#ff4d8d';
     ctx.shadowBlur = 8;
+    if (obstacle.fly) {
+      ctx.font = '32px sans-serif';
+      ctx.fillText('🕷️', obstacle.x, GROUND_Y - 34);
+      ctx.shadowBlur = 0;
+      return;
+    }
     const baseY = GROUND_Y - obstacle.h;
     for (let i = 0; i < obstacle.count; i++) {
       const x = obstacle.x + i * 24;
@@ -282,6 +297,10 @@
     jump();
   });
   overlayButton.addEventListener('click', startGame);
+  document.querySelector('#jump').addEventListener('pointerdown', jump);
+  const duck = document.querySelector('#duck');
+  duck.addEventListener('pointerdown', () => { fastFall = true; });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => duck.addEventListener(t, () => { fastFall = false; }));
 
   // Pausa quando a aba fica oculta e limpa a animação ao sair da página.
   document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });

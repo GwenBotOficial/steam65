@@ -2,14 +2,14 @@
 (() => {
   'use strict';
 
-  const GAME_ID = 'jogodavelha';
+  const GAME_ID = 'velha';
   const HUMAN = 'X';
   const BOT = 'O';
   const WIN_LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
-  const POINTS = { win: 3, draw: 1 };
+  const POINTS = { win: 300, draw: 100 };
   const BOT_DELAY_MS = 450;
   // Chance de o sistema jogar de forma aleatória (erro) em cada nível.
-  const MISTAKE_CHANCE = { easy: 0.45, normal: 0.15, unbeatable: 0 };
+  const MISTAKE_CHANCE = { easy: 0.45, normal: 0.1, unbeatable: 0 };
 
   const boardEl = document.querySelector('#board');
   const statusEl = document.querySelector('#status');

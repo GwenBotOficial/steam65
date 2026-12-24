@@ -143,6 +143,7 @@
   }
 
   function endRound(won) {
+    let gain = 0;
     over = true;
     keys.forEach((button) => { button.disabled = true; });
     drawGallows();
@@ -150,7 +151,8 @@
 
     let message;
     if (won) {
-      score += 10 + word.length + (MAX_ERRORS - errors) * 5;
+      gain = (10 + word.length + (MAX_ERRORS - errors) * 5) * 10;
+      score += gain;
       message = `A palavra era ${word}.`;
       TS.play('win');
     } else {

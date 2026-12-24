@@ -1,5 +1,5 @@
 /*
- * Tech Studio - página inicial.
+ * Steam 65 - página inicial.
  * Lê games/games.json e cria um card para cada jogo registrado.
  */
 
@@ -7,12 +7,12 @@
 const CONFIG = {
   support: 'https://wa.me/5511968053559',
   github: 'https://github.com/GwenBotOficial', // perfil ou repositório mostrado no rodapé
-  repo: '', // repositório oficial, ex.: 'https://github.com/usuario/Tech-Studio' (sem barra no final)
+  repo: 'https://github.com/GwenBotOficial/tech-studio', // repositório oficial, ex.: 'https://github.com/usuario/Tech-Studio' (sem barra no final)
 };
 // =================================================
 
 const MANIFEST_URL = 'games/games.json';
-const REQUIRED_FIELDS = ['id', 'name', 'description', 'image', 'path'];
+const REQUIRED_FIELDS = ['id', 'name', 'desc', 'path'];
 
 const catalog = document.querySelector('#catalog');
 
@@ -60,12 +60,12 @@ function createCard(game) {
   const bestValue = createElement('strong', { textContent: stats.best });
   const card = createElement('article', { className: 'card' }, [
     createElement('a', { className: 'card-media', href: game.path, tabIndex: -1, 'aria-hidden': 'true' }, [
-      createElement('img', { src: game.image, alt: '', loading: 'lazy', width: 640, height: 400 }),
+      game.emoji || '🎮',
     ]),
     createElement('div', { className: 'card-body' }, [
       game.category ? createElement('span', { className: 'card-category', textContent: game.category }) : '',
       createElement('h3', { textContent: game.name }),
-      createElement('p', { className: 'card-desc', textContent: game.description }),
+      createElement('p', { className: 'card-desc', textContent: game.desc }),
       createElement('div', { className: 'card-stats' }, [
         createElement('span', {}, ['Recorde: ', bestValue]),
         createElement('span', {}, ['Partidas: ', playsValue]),
