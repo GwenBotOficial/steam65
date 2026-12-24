@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0620">
+  <title>Jogo da Cobrinha | Steam 65</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="btn" href="../../index.html">&larr; Início</a>
+    <h1 class="game-title">Jogo da Cobrinha</h1>
+    <div id="sound-controls"></div>
+  </header>
+
+  <main class="game-page">
+    <div class="hud" aria-live="off">
+      <div class="hud-item">Pontos<strong id="score">0</strong></div>
+      <div class="hud-item">Recorde<strong id="best">-</strong></div>
+      <div class="hud-item">Partidas<strong id="plays">0</strong></div>
+    </div>
+
+    <div class="stage" style="max-width:400px">
+      <canvas id="game" width="400" height="400" aria-label="Área do Jogo da Cobrinha"></canvas>
+      <div class="overlay" id="overlay">
+        <h2 id="overlay-title">Jogo da Cobrinha</h2>
+        <p id="overlay-text">Coma as maçãs sem bater nas paredes nem em você. Use as setas ou WASD.</p>
+        <button class="btn btn-primary" id="overlay-button" type="button">Começar</button>
+      </div>
+    </div>
+    <div class="dpad" aria-label="Controles de direção">
+      <button type="button" data-dir="up" aria-label="Para cima">&#9650;</button>
+      <button type="button" data-dir="left" aria-label="Para a esquerda">&#9664;</button>
+      <button type="button" data-dir="down" aria-label="Para baixo">&#9660;</button>
+      <button type="button" data-dir="right" aria-label="Para a direita">&#9654;</button>
+    </div>
+    <div class="actions"><button type="button" id="pause">Pausar</button><button type="button" id="restart">Reiniciar</button></div>
+  </main>
+
+  <script src="../core.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

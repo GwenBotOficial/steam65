@@ -43,5 +43,14 @@
     "recordLabel": "pts",
     "desc": "Limpe o labirinto, pegue as pílulas de poder e fuja dos fantasmas.",
     "emoji": "🟡"
+  },
+  {
+    "id": "cobrinha",
+    "name": "Jogo da Cobrinha",
+    "desc": "Coma as maçãs, cresça e tente não tropeçar no próprio rabo.",
+    "path": "games/cobrinha/index.html",
+    "category": "Arcade",
+    "recordLabel": "pts",
+    "emoji": "🐍"
   }
 ]
