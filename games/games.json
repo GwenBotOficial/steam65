@@ -88,5 +88,14 @@
     "category": "Palavras",
     "recordLabel": "pts",
     "emoji": "⌨️"
+  },
+  {
+    "id": "fruits",
+    "name": "Fruits Crush 65",
+    "desc": "Junte três frutas iguais e evite 10 erros.",
+    "path": "games/fruits/index.html",
+    "category": "Quebra-cabeça",
+    "recordLabel": "pts",
+    "emoji": "🍓"
   }
 ]

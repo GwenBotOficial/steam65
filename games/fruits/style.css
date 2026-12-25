@@ -1,0 +1,7 @@
+.fruits { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; width: 100%; aspect-ratio: 1; padding: 6px; background: var(--panel); border-radius: 14px; touch-action: none; }
+.fruits button { min-width: 0; min-height: 0; padding: 0; border: 2px solid transparent; border-radius: 8px; background: #14111f; font-size: min(7.5vw, 4.5dvh, 2rem); line-height: 1; cursor: pointer; user-select: none; }
+.fruits .selected { border-color: #ff3e9d; transform: scale(1.08); }
+.fruits .hint { border-color: #3ee6e0; animation: blink .6s infinite alternate; }
+.fruits .gone { animation: pop .25s forwards; }
+@keyframes blink { to { background: #1d4a52; } }
+@keyframes pop { to { transform: scale(0); opacity: 0; } }
