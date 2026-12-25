@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0620">
+  <title>Digita 65 | Steam 65</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="btn" href="../../index.html">&larr; Início</a>
+    <h1 class="game-title">Digita 65</h1>
+    <div id="sound-controls"></div>
+  </header>
+
+  <main class="game-page">
+    <div class="hud" aria-live="off">
+      <div class="hud-item">Pontos<strong id="score">0</strong></div>
+      <div class="hud-item">Recorde<strong id="best">-</strong></div>
+      <div class="hud-item">Partidas<strong id="plays">0</strong></div>
+    </div>
+
+    <div class="stage">
+      <canvas id="game" width="400" height="180" aria-label="Área do Digita 65"></canvas>
+      <div class="overlay" id="overlay">
+        <h2 id="overlay-title">Digita 65</h2>
+        <p id="overlay-text">Digite o máximo de palavras em 60 segundos. Acentos são opcionais.</p>
+        <button class="btn btn-primary" id="overlay-button" type="button">Começar</button>
+      </div>
+    </div>
+    <div class="actions"><input id="typed" aria-label="Digite a palavra" placeholder="Digite aqui" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="font:inherit;font-size:1.2rem;padding:10px;width:min(100%,320px);border-radius:10px"></div>
+    <div class="actions"><button type="button" id="pause">Pausar</button><button type="button" id="restart">Reiniciar</button></div>
+  </main>
+
+  <script src="../core.js"></script>
+  <script src="../arcade.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -6,19 +6,19 @@
 
 /* 1. Tokens */
 :root {
-  --bg: #0d0620;
-  --bg-soft: #170b33;
-  --panel: rgba(38, 18, 72, 0.75);
-  --line: rgba(255, 79, 163, 0.28);
-  --neon: #ff4fa3;
-  --neon-soft: rgba(255, 79, 163, 0.35);
-  --text: #e6f4ff;
-  --muted: #8fa9c9;
+  --bg: #0b0a12;
+  --bg-soft: #14111f;
+  --panel: #1b1830;
+  --line: #37314f;
+  --neon: #ff3e9d;
+  --neon-soft: rgba(255,62,157,.3);
+  --text: #f7f5fb;
+  --muted: #c3bfd4;
   --danger: #ff4d5e;
   --success: #25d366;
   --gold: #ffd84d;
   --radius: 14px;
-  --font: 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font: 'Lexend', system-ui, sans-serif;
 }
 
 /* 2. Base */
@@ -31,13 +31,13 @@ body {
   color: var(--text);
   font: 16px/1.5 var(--font);
   background:
-    radial-gradient(ellipse at 50% -10%, #4b1d8f 0%, transparent 60%),
+    radial-gradient(ellipse at 50% -10%, #3a1650 0%, transparent 60%),
     linear-gradient(var(--bg-soft), var(--bg) 70%) fixed;
   overflow-x: hidden;
 }
 h1, h2, h3 { line-height: 1.1; margin: 0; }
 p { margin: 0; }
-a { color: var(--neon); }
+a { color: #3ee6e0; }
 img, canvas { max-width: 100%; }
 
 /* 3. Botões */
@@ -112,71 +112,18 @@ input[type='range'] { width: 90px; accent-color: var(--neon); }
 }
 .hero p { margin-top: 12px; max-width: 46ch; color: var(--muted); font-size: 1.05rem; }
 
-/* Faixa decorativa: o Pac-Man come os pontos (CSS puro, sem JavaScript) */
-.chomp-strip {
-  position: relative;
-  height: 26px;
-  margin-top: 26px;
-  overflow: hidden;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: radial-gradient(circle, var(--neon) 2.5px, transparent 3px) 0 50% / 28px 100% repeat-x #120829;
-  border-radius: 13px;
-}
-.chomp-strip::before {
-  content: '';
-  position: absolute;
-  top: 3px;
-  left: -30px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  z-index: 1;
-  background: var(--gold);
-  box-shadow: 0 0 12px var(--gold);
-  clip-path: polygon(100% 20%, 50% 50%, 100% 80%, 100% 100%, 0 100%, 0 0, 100% 0);
-  animation: chomp-run 7s linear infinite, chomp-mouth 0.35s ease-in-out infinite alternate;
-}
-.chomp-strip::after { /* cobre os pontos já comidos */
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: #120829;
-  animation: chomp-eat 7s linear infinite;
-}
-@keyframes chomp-run { to { left: 100%; } }
-@keyframes chomp-eat { from { transform: scaleX(0); transform-origin: left; } to { transform: scaleX(1); transform-origin: left; } }
-@keyframes chomp-mouth {
-  from { clip-path: polygon(100% 45%, 50% 50%, 100% 55%, 100% 100%, 0 100%, 0 0, 100% 0); }
-  to { clip-path: polygon(100% 15%, 50% 50%, 100% 85%, 100% 100%, 0 100%, 0 0, 100% 0); }
-}
-
 .catalog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 16px; }
 .catalog-head h2 { font-size: 1.4rem; }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
-.card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  backdrop-filter: blur(6px);
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-}
-.card:hover, .card:focus-within { transform: translateY(-4px); border-color: var(--neon); box-shadow: 0 0 26px var(--neon-soft); }
-.card-media { display: block; aspect-ratio: 16 / 10; background: #120829; overflow: hidden; }
-.card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s; }
-.card:hover .card-media img { transform: scale(1.05); }
-.card-body { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; flex: 1; }
-.card-body h3 { font-size: 1.2rem; }
-.card-category { font-size: 0.8rem; color: var(--neon); }
-.card-desc { color: var(--muted); font-size: 0.95rem; flex: 1; }
-.card-stats { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
-.card-stats strong { color: var(--text); }
-.card .btn { width: 100%; }
-
+.grid { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 2px 12px; scrollbar-width: none; }
+.card { flex: 0 0 min(220px, 72vw); scroll-snap-align: center; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: transform .2s, border-color .2s; }
+.card:hover, .card:focus-within { transform: translateY(-4px); border-color: #3ee6e0; }
+.card-media { display: grid; place-items: center; height: 92px; font-size: 3.2rem; text-decoration: none; background: linear-gradient(135deg, #3a1650, #102c40); }
+.card-body { display: flex; flex-direction: column; flex: 1; gap: 6px; padding: 12px; }
+.card-body h3 { font-size: 1.1rem; }
+.card-category { font-size: .75rem; color: #3ee6e0; }
+.card-desc { flex: 1; font-size: .85rem; color: var(--muted); }
+.card-stats { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); }
 .notice { grid-column: 1 / -1; padding: 18px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
 
 .site-footer { text-align: center; padding: 28px 16px 36px; }
@@ -265,7 +212,12 @@ input[type='range'] { width: 90px; accent-color: var(--neon); }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 
-h1, h2, .brand { font-family: 'Bangers', cursive; letter-spacing: .03em; }
-.hero h1 { text-shadow: 3px 3px 0 #ff4fa3, -3px -2px 0 #25c9e8; }
-.card-media { display: grid; place-items: center; font-size: 5rem; text-decoration: none; }
+h1, h2, h3, .brand { font-family: 'Baloo 2', system-ui, sans-serif; }
 .actions button { min-width: 130px; min-height: 52px; touch-action: none; user-select: none; }
+.hero, .catalog-head { text-align: center; }
+.hero p { margin-inline: auto; }
+.page { overflow: hidden; }
+.game-page { display: flex; flex-direction: column; justify-content: center; min-height: calc(100dvh - 76px); }
+.stage { max-width: min(100%, calc(62dvh * var(--r, 1))); min-width: min(100%, 260px); }
+.keys button { min-width: 56px; flex: 1; max-width: 90px; touch-action: manipulation; }
+.game-page > * { width: 100%; min-width: 0; margin-inline: auto; }

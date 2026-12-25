@@ -119,3 +119,11 @@ TS.mountSoundControls(document.querySelector('#sound-controls'));
 loadCatalog();
 window.addEventListener('pageshow', (event) => { if (event.persisted) refreshStats(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshStats(); });
+
+// Carrossel: botões e setas do teclado (no celular, basta deslizar).
+const slide = (dir) => catalog.scrollBy({ left: dir * 236, behavior: 'smooth' });
+document.querySelectorAll('[data-slide]').forEach((b) => b.addEventListener('click', () => slide(Number(b.dataset.slide))));
+catalog.addEventListener('keydown', (e) => {
+  const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (dir) { e.preventDefault(); slide(dir); }
+});

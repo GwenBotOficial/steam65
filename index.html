@@ -8,7 +8,7 @@
   <meta name="description" content="Steam 65: Dino Run, Jogo da Velha, Jogo da Memória, Forca, Pac-Man e Cobrinha direto no navegador.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,8 +29,7 @@
   <main class="page">
     <section class="hero">
       <h1>Atravesse o portal.<br>Escolha seu jogo.</h1>
-      <p>Seis clássicos 2D que rodam direto no navegador, no celular ou no computador. Seus recordes ficam salvos neste aparelho.</p>
-      <div class="chomp-strip" aria-hidden="true"></div>
+      <p>Jogos rápidos para uma pausa boa. Escolha um e tente passar seu recorde.</p>
     </section>
 
     <section aria-labelledby="catalog-title">
@@ -38,7 +37,8 @@
         <h2 id="catalog-title">Jogos</h2>
         <div id="sound-controls"></div>
       </div>
-      <div id="catalog" class="grid" aria-live="polite"></div>
+      <div id="catalog" class="grid" tabindex="0" aria-label="Carrossel de jogos"></div>
+      <div class="actions"><button type="button" data-slide="-1" aria-label="Jogos anteriores">◀</button><button type="button" data-slide="1" aria-label="Próximos jogos">▶</button></div>
     </section>
   </main>
 

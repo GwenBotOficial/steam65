@@ -229,5 +229,9 @@ const TS = (() => {
     refresh();
   }
 
-  return { getStats, finishMatch, play, mountSoundControls };
+  const tone = (f) => { if (settings.soundEnabled && ensureAudio()) playTone(audioCtx, audioCtx.currentTime, { f, d: 0.35, t: "triangle", v: 0.5 }); };
+  return { getStats, finishMatch, play, mountSoundControls, tone };
 })();
+
+// Proporção do canvas, usada para ajustar a tela do jogo à altura do aparelho.
+document.querySelectorAll('.stage canvas').forEach((c) => c.parentElement.style.setProperty('--r', c.width / c.height));

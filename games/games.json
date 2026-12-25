@@ -52,5 +52,41 @@
     "category": "Arcade",
     "recordLabel": "pts",
     "emoji": "🐍"
+  },
+  {
+    "id": "teia",
+    "name": "Teia no Ar",
+    "desc": "Suba pela teia, pegue estrelas e desvie das naves.",
+    "path": "games/teia/index.html",
+    "category": "Ação",
+    "recordLabel": "pts",
+    "emoji": "🕷️"
+  },
+  {
+    "id": "encaixe",
+    "name": "Encaixe 65",
+    "desc": "Gire, encaixe e limpe linhas antes que o topo chegue.",
+    "path": "games/encaixe/index.html",
+    "category": "Quebra-cabeça",
+    "recordLabel": "pts",
+    "emoji": "🟪"
+  },
+  {
+    "id": "piano",
+    "name": "Piano 65",
+    "desc": "Acerte as notas no tempo e toque a melodia.",
+    "path": "games/piano/index.html",
+    "category": "Ritmo",
+    "recordLabel": "pts",
+    "emoji": "🎹"
+  },
+  {
+    "id": "digitacao",
+    "name": "Digita 65",
+    "desc": "Quantas palavras você escreve em um minuto?",
+    "path": "games/digitacao/index.html",
+    "category": "Palavras",
+    "recordLabel": "pts",
+    "emoji": "⌨️"
   }
 ]
