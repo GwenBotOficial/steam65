@@ -127,3 +127,18 @@ catalog.addEventListener('keydown', (e) => {
   const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
   if (dir) { e.preventDefault(); slide(dir); }
 });
+
+// Arrastar com o mouse (no toque, o navegador já faz isso).
+let startX = null, startLeft = 0, dragged = false;
+catalog.addEventListener('pointerdown', (e) => {
+  dragged = false;
+  if (e.pointerType === 'mouse' && e.button === 0) { startX = e.clientX; startLeft = catalog.scrollLeft; }
+});
+window.addEventListener('pointermove', (e) => {
+  if (startX === null) return;
+  if (Math.abs(e.clientX - startX) > 6) { dragged = true; catalog.classList.add('dragging'); }
+  if (dragged) catalog.scrollLeft = startLeft - (e.clientX - startX);
+});
+window.addEventListener('pointerup', () => { startX = null; catalog.classList.remove('dragging'); });
+catalog.addEventListener('dragstart', (e) => e.preventDefault());
+catalog.addEventListener('click', (e) => { if (dragged) e.preventDefault(); }, true);

@@ -221,3 +221,50 @@ h1, h2, h3, .brand { font-family: 'Baloo 2', system-ui, sans-serif; }
 .stage { max-width: min(100%, calc(62dvh * var(--r, 1))); min-width: min(100%, 260px); }
 .keys button { min-width: 56px; flex: 1; max-width: 90px; touch-action: manipulation; }
 .game-page > * { width: 100%; min-width: 0; margin-inline: auto; }
+/* Leitura e encaixe na tela */
+html { font-size: 106.25%; }
+:root { --muted: #e0dcec; }
+body { line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.btn, button, select { min-height: 46px; font-weight: 600; }
+.card { flex-basis: min(240px, 76vw); }
+.card-desc { font-size: .95rem; }
+.card-category, .card-stats { font-size: .85rem; }
+.topbar { padding-block: 8px; }
+.game-title { font-size: 1.3rem; }
+.hud { gap: 6px; margin-bottom: 8px; }
+.hud-item { font-size: .9rem; padding: 4px 12px; }
+.game-page { max-width: 900px; padding-bottom: 12px; min-height: calc(100dvh - 70px); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.game-page input { user-select: text; -webkit-user-select: text; }
+.stage { min-height: 230px; display: flex; flex-direction: column; justify-content: center; }
+.overlay { overflow: auto; justify-content: safe center; gap: 8px; }
+.overlay p { font-size: 1rem; }
+.actions, .dpad { margin-top: 8px; }
+.dpad button { height: 52px; }
+.status { margin-block: 4px; }
+/* Leitura, cards compactos e ajuste das telas */
+html { font-size: 17px; }
+body { font-size: 1rem; line-height: 1.6; }
+:root { --muted: #ddd9ea; }
+.card { flex-basis: min(180px, 62vw); scroll-snap-align: start; }
+.card-media { height: 68px; font-size: 2.4rem; }
+.card-desc { font-size: .9rem; line-height: 1.45; }
+.card-category, .hud-item { font-size: .85rem; }
+.card-stats { flex-direction: column; font-size: .85rem; }
+.grid { cursor: grab; user-select: none; -webkit-overflow-scrolling: touch; }
+.grid.dragging { cursor: grabbing; scroll-snap-type: none; }
+.stage { display: flex; flex-direction: column; justify-content: center; min-height: 230px; min-width: 0; max-width: min(100%, calc(max(56dvh, 300px) * var(--r, 1))); }
+.overlay { overflow: auto; gap: 8px; }
+@media (max-height: 500px) { .game-page { justify-content: flex-start; } .hud { margin-bottom: 6px; } }
+/* Telas baixas: tudo cabe sem esconder os controles */
+.hero { padding: 8px 0 4px; }
+.hero h1 { font-size: clamp(1.7rem, 7vw, 3.2rem); }
+.card-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.topbar:has(.game-title) { flex-wrap: nowrap; padding-block: 8px; }
+.topbar:has(.game-title) input[type='range'] { width: 60px; }
+.game-title { min-width: 0; line-height: 1.2; }
+.topbar:has(.game-title) .btn { flex: none; padding: 6px 10px; }
+@media (max-width: 420px) { .topbar:has(.game-title) { gap: 6px; padding-inline: 10px; } .topbar:has(.game-title) input[type='range'] { width: 44px; } .game-title { font-size: .95rem; } }
+.stage { max-width: min(100%, calc(max(100dvh - 340px, 240px) * var(--r, 1))); }
+.actions { margin-top: 8px; }
+.card-desc { flex: none; }
+.card-stats { margin-top: auto; }

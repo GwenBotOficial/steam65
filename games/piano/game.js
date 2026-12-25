@@ -19,7 +19,7 @@
       for (let i = 1; i < 4; i++) c.fillRect(i * 80, 0, 2, 480);
       c.fillStyle = '#3ee6e0'; c.fillRect(0, 418, 320, 4);
       notes.forEach((n) => { c.fillStyle = '#ff3e9d'; c.fillRect(n.lane * 80 + 6, n.y - 20, 68, 40); });
-      c.fillStyle = '#f7f5fb'; c.font = '18px sans-serif'; c.textAlign = 'center';
+      c.fillStyle = '#f7f5fb'; c.font = 'bold 24px sans-serif'; c.textAlign = 'center';
       ['D', 'F', 'J', 'K'].forEach((k, i) => c.fillText(k, i * 80 + 40, 462));
       c.fillText(`Erros: ${misses}/5`, 160, 24);
     },

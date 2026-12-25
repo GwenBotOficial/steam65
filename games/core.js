@@ -235,3 +235,16 @@ const TS = (() => {
 
 // Proporção do canvas, usada para ajustar a tela do jogo à altura do aparelho.
 document.querySelectorAll('.stage canvas').forEach((c) => c.parentElement.style.setProperty('--r', c.width / c.height));
+
+// Ajusta a tela do jogo ao espaço que sobra, para jogar sem rolar a página.
+function fitStage() {
+  const canvas = document.querySelector('.stage canvas');
+  if (!canvas) return;
+  const stage = canvas.parentElement, main = stage.parentElement;
+  const used = main.lastElementChild.getBoundingClientRect().bottom - main.firstElementChild.getBoundingClientRect().top
+    - stage.offsetHeight + document.querySelector('.topbar').offsetHeight + 24;
+  const width = Math.max(220, (window.innerHeight - used) * canvas.width / canvas.height);
+  stage.style.maxWidth = `min(100%, ${Math.floor(width)}px)`;
+}
+window.addEventListener('load', fitStage);
+window.addEventListener('resize', fitStage);
