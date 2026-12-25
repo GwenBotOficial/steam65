@@ -96,9 +96,22 @@ input[type='range'] { width: 90px; accent-color: var(--neon); }
   color: var(--neon);
   text-shadow: 0 0 14px var(--neon);
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
-.brand-mark { width: 26px; height: 26px; }
-.topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.brand-mark { width: 26px; height: 26px; flex-shrink: 0; }
+.topbar-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.topbar-actions .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 
 /* 5. Home */
 .page { max-width: 1040px; margin: 0 auto; padding: 0 16px 24px; }
@@ -269,7 +282,12 @@ body { font-size: 1rem; line-height: 1.6; }
 .card-desc { flex: none; }
 .card-stats { margin-top: auto; }
 /* Suporte e Relatar problema no canto superior direito */
-.topbar:not(:has(.game-title)) { flex-wrap: nowrap; align-items: flex-start; }
-.topbar-actions { margin-left: auto; justify-content: flex-end; }
-@media (max-width: 520px) { .topbar-actions { flex-direction: column; align-items: stretch; gap: 6px; } }
-.topbar:not(:has(.game-title)) { max-width: none; }
+.topbar:not(:has(.game-title)) { flex-wrap: nowrap; align-items: center; max-width: none; }
+.topbar-actions { margin-left: auto; justify-content: flex-end; flex-direction: row; flex-wrap: nowrap; gap: 8px; }
+@media (max-width: 520px) {
+  .topbar:not(:has(.game-title)) { padding-inline: 12px; gap: 8px; }
+  .brand { font-size: 1.1rem; gap: 6px; }
+  .brand-mark { width: 22px; height: 22px; }
+  .topbar-actions { gap: 6px; }
+  .topbar-actions .btn { min-height: 40px; padding: 6px 9px; font-size: 0.78rem; gap: 4px; }
+}

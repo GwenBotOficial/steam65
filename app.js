@@ -1,14 +1,8 @@
-/*
- * Steam 65 - página inicial.
- * Lê games/games.json e cria um card para cada jogo registrado.
- */
-
-// ===== EDITE OS ENDEREÇOS AQUI (único lugar) =====
 const CONFIG = {
-  support: 'https://wa.me/5511968053559',
-  github: 'https://github.com/GwenBotOficial', // perfil ou repositório mostrado no rodapé
-  repo: 'https://github.com/GwenBotOficial/tech-studio', // repositório oficial, ex.: 'https://github.com/usuario/Tech-Studio' (sem barra no final)
-};
+support: 'https://wa.me/5511968053559',
+github: 'https://github.com/GwenBotOficial', // perfil ou repositório mostrado no rodapé
+repo: 'https://github.com/GwenBotOficial/steam65', // repositório oficial, ex.: 'https://github.com/usuario/Tech-Studio' (sem barra no final)
+}
 // =================================================
 
 const MANIFEST_URL = 'games/games.json';
@@ -134,11 +128,23 @@ catalog.addEventListener('pointerdown', (e) => {
   dragged = false;
   if (e.pointerType === 'mouse' && e.button === 0) { startX = e.clientX; startLeft = catalog.scrollLeft; }
 });
+
 window.addEventListener('pointermove', (e) => {
-  if (startX === null) return;
-  if (Math.abs(e.clientX - startX) > 6) { dragged = true; catalog.classList.add('dragging'); }
-  if (dragged) catalog.scrollLeft = startLeft - (e.clientX - startX);
-});
-window.addEventListener('pointerup', () => { startX = null; catalog.classList.remove('dragging'); });
-catalog.addEventListener('dragstart', (e) => e.preventDefault());
-catalog.addEventListener('click', (e) => { if (dragged) e.preventDefault(); }, true);
+if(startX === null) return
+if(Math.abs(e.clientX - startX) > 6) { 
+dragged = true
+catalog.classList.add('dragging')
+}
+if(dragged) catalog.scrollLeft = startLeft - (e.clientX - startX)
+})
+
+window.addEventListener('pointerup', () => { 
+startX = null
+catalog.classList.remove('dragging')
+})
+
+catalog.addEventListener('dragstart', (e) => e.preventDefault())
+
+catalog.addEventListener('click', (e) => { 
+if(dragged) e.preventDefault()
+}, true)
