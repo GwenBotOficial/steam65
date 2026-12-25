@@ -268,3 +268,8 @@ body { font-size: 1rem; line-height: 1.6; }
 .actions { margin-top: 8px; }
 .card-desc { flex: none; }
 .card-stats { margin-top: auto; }
+/* Suporte e Relatar problema no canto superior direito */
+.topbar:not(:has(.game-title)) { flex-wrap: nowrap; align-items: flex-start; }
+.topbar-actions { margin-left: auto; justify-content: flex-end; }
+@media (max-width: 520px) { .topbar-actions { flex-direction: column; align-items: stretch; gap: 6px; } }
+.topbar:not(:has(.game-title)) { max-width: none; }
